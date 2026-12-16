@@ -13,9 +13,10 @@ python -m pytest
 
 ## Installasjon
 
-HACS → tre prikker → **Custom repositories** → lim inn
+**Marketplace** → tre prikker → **Custom repositories** → lim inn
 `https://github.com/arneolafp/effektvakt`, kategori **Integration** →
-installer → restart Home Assistant.
+installer → restart Home Assistant. På installasjoner som ennå har **HACS**
+i stedet for Marketplace er stegene de samme.
 
 Deretter settes den opp fra grensesnittet. Integrasjonen ligger inert til den
 legges til — uten en config entry laster HA ingenting.
@@ -40,15 +41,13 @@ ingen last før du armerer den.
 
 ### Hvordan den er satt sammen
 
-`peak_guard.py` kjenner ikke Home Assistant. Den når omverdenen gjennom fem
-metoder — `get_state`, `turn_on`, `turn_off`, `call_service`, `set_state` — som
-`ha_adapter.py` implementerer mot HA-kjernen. Det er hele porteringen fra
-AppDaemon, og det er grunnen til at testene i `tests/` fortsatt gjelder uten
-en kjørende HA.
+`peak_guard.py` kjenner ikke Home Assistant. Den når omverdenen gjennom et
+adapter-objekt — `get_state`, `turn_on`, `turn_off`, `set_state` — som
+`ha_adapter.py` implementerer mot HA-kjernen. `writer.py` bruker i tillegg
+`call_service`. Derfor kjører testene i `tests/` uten en kjørende HA.
 
-`metering.py` erstatter den gamle målekjeden i YAML: glatting av effekt,
-integrasjon til energi, og nullstilling hver hele time. Også den er fri for
-HA-importer og dermed testbar.
+`metering.py` eier målekjeden: glatting av effekt, integrasjon til energi, og
+nullstilling hver hele time. Også den er fri for HA-importer og dermed testbar.
 
 `coordinator.py` binder det sammen: måler, regner ut grensen, lar vakten
 bestemme.
@@ -181,9 +180,9 @@ sensoren flagger døgnet, du slår opp timen i Elhub, og legger inn fasit.
 
 ### Resolveren
 
-`resolver.py` er første steg mot **én skriver per klimaentitet**. I stedet for
-at hvert system skriver rett til termostaten, melder de inn *ønsker*, og
-resolveren regner ut ett svar som `writer.py` setter. Effektvakta er foreløpig
+`resolver.py` gir **én skriver per klimaentitet**. I stedet for at hvert
+system skriver rett til termostaten, melder de inn *ønsker*, og resolveren
+regner ut ett svar som `writer.py` setter. Effektvakta er foreløpig
 eneste lag; prisstyring kan meldes inn senere uten at lagene trenger å kjenne
 hverandre.
 
@@ -203,8 +202,8 @@ på `sensor.effektvakt_status`:
 
 `writer.py` holder rede på hvilke rom den har rørt, fordi overgangen tilbake
 krever en skriving: når siste lag slipper et rom, må grunnlinja settes én
-gang. Uten det ville rommet blitt stående nedkjølt — nøyaktig
-feilen en tidligere løsning med scene-snapshot gjorde.
+gang. Uten det ville rommet blitt stående nedkjølt — fella enhver løsning
+bygget på scene-snapshot går i.
 
 ## Om
 
