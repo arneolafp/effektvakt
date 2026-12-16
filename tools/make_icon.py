@@ -59,10 +59,33 @@ def render(palette: dict) -> Image.Image:
     return img
 
 
+def trim(img: Image.Image, pad_frac: float = 0.04) -> Image.Image:
+    """Beskjærer til motivet og sentrerer det med lik marg på alle kanter.
+
+    Brands-kravene ber om minimalt tomrom i kantene. Å regne margen ut fra
+    motivets faktiske utstrekning i stedet for å stille den inn for hånd gjør
+    at ikonet forblir trimmet også hvis komposisjonen endres senere.
+    """
+    box = img.getbbox()
+    if box is None:
+        return img
+    content = img.crop(box)
+    pad = int(SS * pad_frac)
+    inner = SS - 2 * pad
+    scale = min(inner / content.width, inner / content.height)
+    content = content.resize(
+        (round(content.width * scale), round(content.height * scale)),
+        Image.LANCZOS,
+    )
+    out = Image.new("RGBA", (SS, SS), (0, 0, 0, 0))
+    out.paste(content, ((SS - content.width) // 2, (SS - content.height) // 2))
+    return out
+
+
 def main() -> None:
     out = "custom_components/effektvakt/brand"
     for name, palette in (("icon", LIGHT), ("dark_icon", DARK)):
-        master = render(palette)
+        master = trim(render(palette))
         for size, suffix in ((512, "@2x"), (256, "")):
             master.resize((size, size), Image.LANCZOS).save(
                 f"{out}/{name}{suffix}.png", optimize=True
