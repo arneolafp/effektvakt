@@ -2,7 +2,7 @@
   "domain": "effektvakt",
   "name": "Effektvakt",
   "version": "1.0.0",
-  "documentation": "https://github.com/arneolafp/ha-effektvakt/blob/main/README.md",
+  "documentation": "https://github.com/arneolafp/effektvakt/blob/main/README.md",
   "codeowners": [
     "@arneolafp"
   ],
@@ -14,5 +14,5 @@
   "after_dependencies": [
     "recorder"
   ],
-  "issue_tracker": "https://github.com/arneolafp/ha-effektvakt/issues"
+  "issue_tracker": "https://github.com/arneolafp/effektvakt/issues"
 }

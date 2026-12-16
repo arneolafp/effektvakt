@@ -14,7 +14,7 @@ python -m pytest
 ## Installasjon
 
 HACS → tre prikker → **Custom repositories** → lim inn
-`https://github.com/arneolafp/ha-effektvakt`, kategori **Integration** →
+`https://github.com/arneolafp/effektvakt`, kategori **Integration** →
 installer → restart Home Assistant.
 
 Deretter settes den opp fra grensesnittet. Integrasjonen ligger inert til den
@@ -81,7 +81,7 @@ timene: det hopper opp med én gang ved en overraskelse, og faller først når
 den gamle toppen faller ut av vinduet. For mye påslag koster litt komfort. For
 lite koster et helt effekttrinn i tretti dager.
 
-De målte overskytelsene ligger i attributtet `maalte_overskytelser`.
+De målte overskytelsene ligger i attributtet `målte_overskytelser`.
 
 ### Effektleddet
 
