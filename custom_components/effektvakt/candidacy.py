@@ -219,9 +219,9 @@ class Candidacy:
 
     def as_dict(self) -> dict:
         out: dict = {
-            "kvalifisert": self.eligible,
-            "grunn": self.reason,
-            "tilgjengelig_kw": round(self.available_kw, 3),
+            "qualified": self.eligible,
+            "reason": self.reason,
+            "available_kw": round(self.available_kw, 3),
         }
         if self.observed_kw:
             out["målt_kw"] = round(self.observed_kw, 3)

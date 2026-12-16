@@ -198,11 +198,11 @@ class LimitSensor(EffektvaktEntity, SensorEntity):
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
         return {
-            "trinn": self.coordinator.step,
-            "sikkerhetsmargin": self.coordinator.margin,
-            "reaksjonspåslag": round(self.coordinator.reaction_allowance, 3),
-            "bestemt_av": self.coordinator.limit_reason,
-            "målte_overskytelser": self.coordinator.learner.samples,
+            "step": self.coordinator.step,
+            "safety_margin": self.coordinator.margin,
+            "reaction_allowance": round(self.coordinator.reaction_allowance, 3),
+            "determined_by": self.coordinator.limit_reason,
+            "measured_overshoots": self.coordinator.learner.samples,
         }
 
 
@@ -225,7 +225,7 @@ class SmoothedPowerSensor(EffektvaktEntity, SensorEntity):
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
-        return {"antall_målinger": self.coordinator.smoother.sample_count}
+        return {"sample_count": self.coordinator.smoother.sample_count}
 
 
 class HourEnergySensor(EffektvaktEntity, SensorEntity, RestoreEntity):
@@ -279,7 +279,7 @@ class ProjectionSensor(EffektvaktEntity, SensorEntity):
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
-        return {"minutter_igjen": round(self.coordinator.hours_remaining * 60)}
+        return {"minutes_remaining": round(self.coordinator.hours_remaining * 60)}
 
 
 class AvailableSensor(EffektvaktEntity, SensorEntity):
@@ -362,9 +362,9 @@ class MonthPeakSensor(EffektvaktEntity, SensorEntity):
             return {}
         day, peak = highest
         return {
-            "dato": day,
-            "periode": peak.period if peak.hour >= 0 else "ukjent",
-            "mistenkelig": peak.suspect,
+            "date": day,
+            "period": peak.period if peak.hour >= 0 else "ukjent",
+            "suspect": peak.suspect,
         }
 
 
@@ -393,7 +393,7 @@ class TariffPeakSensor(EffektvaktEntity, SensorEntity, RestoreEntity):
         last = await self.async_get_last_state()
         if last is None:
             return
-        days = last.attributes.get("dogn")
+        days = last.attributes.get("day")
         if isinstance(days, dict):
             # restore() forkaster døgn fra forrige måned selv, så en omstart
             # den 1. drar ikke forrige måneds topper inn i denne regningen.
@@ -410,19 +410,19 @@ class TariffPeakSensor(EffektvaktEntity, SensorEntity, RestoreEntity):
     def extra_state_attributes(self) -> dict[str, Any]:
         peaks = self.coordinator.tariff_peaks
         return {
-            "tellende_dogn": [
+            "counting_days": [
                 {
-                    "dato": day,
+                    "date": day,
                     "time": peak.hour,
-                    "periode": peak.period if peak.hour >= 0 else "ukjent",
+                    "period": peak.period if peak.hour >= 0 else "ukjent",
                     "kwh": round(peak.kwh, 3),
-                    "mistenkelig": peak.suspect,
+                    "suspect": peak.suspect,
                 }
                 for day, peak in peaks.top_days()
             ],
-            "mistenkelige_dogn": [
+            "suspect_days": [
                 day for day, peak in peaks.top_days() if peak.suspect
             ],
-            "antall_dogn": peaks.days_counted,
-            "dogn": peaks.as_dict(),
+            "day_count": peaks.days_counted,
+            "day": peaks.as_dict(),
         }

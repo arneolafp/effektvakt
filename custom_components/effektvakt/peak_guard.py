@@ -790,38 +790,38 @@ class PeakGuard:
                 attributes={
                     "friendly_name": "Effektvakt status",
                     "icon": icon,
-                    "kuttet": shed_names,
-                    "prognose_kwh": round(self.projected_kwh(now), 2),
-                    "grense_kwh": round(self.limit_kwh, 2),
-                    "brukt_denne_timen_kwh": round(self.energy_this_hour, 2),
-                    "effekt_kw": round(self.power_kw, 2),
-                    "minutter_igjen": 60 - now.minute,
+                    "shed": shed_names,
+                    "projected_kwh": round(self.projected_kwh(now), 2),
+                    "limit_kwh": round(self.limit_kwh, 2),
+                    "used_this_hour_kwh": round(self.energy_this_hour, 2),
+                    "power_kw": round(self.power_kw, 2),
+                    "minutes_remaining": 60 - now.minute,
                     # De to tallene vakten manglet 6. november. «Styrbar» er
                     # hva den faktisk kan fjerne; «bundet» er den delen av
                     # timen den ikke rår over, som varmepumpen. Uten dem kan
                     # den ikke svare på om en time er mulig i det hele tatt.
-                    "styrbar_kw": round(
+                    "controllable_kw": round(
                         self.candidates.total_available_kw(self._candidacies), 2
                     ),
-                    "bundet_kw": round(
+                    "committed_kw": round(
                         self.candidates.total_committed_kw(self._candidacies), 2
                     ),
-                    "trapp": [
+                    "ladder": [
                         {
-                            "navn": stage.name,
-                            "kuttet": stage.shed,
-                            "effekt_kw": round(self.stage_power_kw(stage), 2),
-                            "enheter": stage.entities,
-                            "utilgjengelige": [
+                            "name": stage.name,
+                            "shed": stage.shed,
+                            "estimated_kw": round(self.stage_power_kw(stage), 2),
+                            "entities": stage.entities,
+                            "unavailable_entities": [
                                 e for e in stage.entities if not self.is_available(e)
                             ],
                             **self._candidacy_attrs(stage),
                         }
                         for stage in self.stages
                     ],
-                    "kandidater": self.candidates.as_dict(self._candidacies),
-                    "trapp_kilde": self._ladder_entity or "apps.yaml",
-                    "settpunkt": {
+                    "candidates": self.candidates.as_dict(self._candidacies),
+                    "ladder_source": self._ladder_entity or "apps.yaml",
+                    "setpoint": {
                         entity: res.explanation
                         for entity, res in self.resolve_targets().items()
                         if not res.untouched
@@ -840,7 +840,7 @@ class PeakGuard:
         candidacy = self._candidacies.get(stage.name)
         if candidacy is None:
             return {}
-        attrs: dict = {"grunn": candidacy.reason}
+        attrs: dict = {"reason": candidacy.reason}
         if candidacy.eligible:
             attrs["handling"] = candidacy.cut_action
         if stage.shed:

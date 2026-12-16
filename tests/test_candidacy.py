@@ -948,9 +948,9 @@ class TestHousekeeping:
             ],
         )
         dumped = register.as_dict()["VK stue"]
-        assert dumped["kvalifisert"] is True
-        assert dumped["grunn"] == REASON_OK
-        assert dumped["tilgjengelig_kw"] == pytest.approx(3.471)
+        assert dumped["qualified"] is True
+        assert dumped["reason"] == REASON_OK
+        assert dumped["available_kw"] == pytest.approx(3.471)
         assert "reserve_c" in dumped
 
     def test_empty_ladder_is_harmless(self):

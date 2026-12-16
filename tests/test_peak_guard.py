@@ -333,7 +333,7 @@ class TestPublish:
 
         _, kwargs = app.published[-1]
         assert kwargs["state"] == "1"
-        assert kwargs["attributes"]["kuttet"] == ["Elbillader"]
+        assert kwargs["attributes"]["shed"] == ["Elbillader"]
 
     def test_publishes_the_numbers_the_dashboard_reads(self, states, attributes, config):
         g, app = guard(states, attributes, config)
@@ -343,10 +343,10 @@ class TestPublish:
 
         _, kwargs = app.published[-1]
         attrs = kwargs["attributes"]
-        assert attrs["grense_kwh"] == 4.5
-        assert attrs["brukt_denne_timen_kwh"] == 0.5
-        assert attrs["effekt_kw"] == 2.0
-        assert attrs["minutter_igjen"] == 40
+        assert attrs["limit_kwh"] == 4.5
+        assert attrs["used_this_hour_kwh"] == 0.5
+        assert attrs["power_kw"] == 2.0
+        assert attrs["minutes_remaining"] == 40
 
 
 LADDER = "sensor.effektvakt_trapp"
@@ -439,9 +439,9 @@ class TestLadderFromIntegration:
         g.update(datetime(2026, 1, 5, 18, 0, tzinfo=TZ))
 
         _, kwargs = app.published[-1]
-        assert kwargs["attributes"]["trapp_kilde"] == LADDER
-        assert kwargs["attributes"]["trapp"][0]["navn"] == "Lader"
-        assert kwargs["attributes"]["trapp"][0]["enheter"] == ["switch.ladet"]
+        assert kwargs["attributes"]["ladder_source"] == LADDER
+        assert kwargs["attributes"]["ladder"][0]["name"] == "Lader"
+        assert kwargs["attributes"]["ladder"][0]["entities"] == ["switch.ladet"]
 
 
 class TestResolverIntegration:
@@ -490,7 +490,7 @@ class TestResolverIntegration:
         g.update(datetime(2026, 1, 5, 18, 0, tzinfo=TZ))
 
         _, kwargs = app.published[-1]
-        forklaring = kwargs["attributes"]["settpunkt"]["climate.vk_stue"]
+        forklaring = kwargs["attributes"]["setpoint"]["climate.vk_stue"]
         assert "21 grunnlinje" in forklaring
         assert "effektvakt" in forklaring
         assert forklaring.endswith("= 18")
@@ -545,8 +545,8 @@ class TestUnavailableEntities:
         g.update(datetime(2026, 1, 5, 18, 0, tzinfo=TZ))
 
         _, kwargs = app.published[-1]
-        gulvvarme = [t for t in kwargs["attributes"]["trapp"] if t["navn"] == "Gulvvarme"][0]
-        assert gulvvarme["utilgjengelige"] == ["climate.vk_stue"]
+        gulvvarme = [t for t in kwargs["attributes"]["ladder"] if t["name"] == "Gulvvarme"][0]
+        assert gulvvarme["unavailable_entities"] == ["climate.vk_stue"]
 
     def test_a_returning_device_is_used_again(self, states, attributes, config):
         states["switch.ladet"] = "unavailable"
@@ -597,10 +597,10 @@ class TestHonestAccounting:
         g.update(datetime(2026, 1, 5, 18, 0, tzinfo=TZ))
 
         _, kwargs = app.published[-1]
-        assert kwargs["attributes"]["styrbar_kw"] == 0.0
-        trapp = {row["navn"]: row for row in kwargs["attributes"]["trapp"]}
-        assert trapp["Gulvvarme"]["grunn"] == "i ro"
-        assert not trapp["Gulvvarme"]["kuttet"]
+        assert kwargs["attributes"]["controllable_kw"] == 0.0
+        trapp = {row["name"]: row for row in kwargs["attributes"]["ladder"]}
+        assert trapp["Gulvvarme"]["reason"] == "i ro"
+        assert not trapp["Gulvvarme"]["shed"]
 
     def test_status_reports_what_it_can_and_cannot_touch(
         self, states, attributes, config
@@ -623,9 +623,9 @@ class TestHonestAccounting:
         g.update(datetime(2026, 1, 5, 18, 0, tzinfo=TZ))
 
         _, kwargs = app.published[-1]
-        assert kwargs["attributes"]["bundet_kw"] == pytest.approx(1.15)
-        trapp = {row["navn"]: row for row in kwargs["attributes"]["trapp"]}
-        assert trapp["Varmepumpe"]["grunn"] == "bare målt"
+        assert kwargs["attributes"]["committed_kw"] == pytest.approx(1.15)
+        trapp = {row["name"]: row for row in kwargs["attributes"]["ladder"]}
+        assert trapp["Varmepumpe"]["reason"] == "bare målt"
         assert "handling" not in trapp["Varmepumpe"], "pumpa skal aldri kuttes"
 
     def test_observe_only_load_is_never_shed(self, states, attributes, config):

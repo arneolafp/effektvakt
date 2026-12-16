@@ -56,9 +56,9 @@ bestemme.
 ### Grensen
 
 Vakten styrer mot den strengeste av fire ting, og grensesensoren sier i
-attributtet `bestemt_av` hvilken som gjelder:
+attributtet `determined_by` hvilken som gjelder:
 
-| `bestemt_av` | Hva som binder |
+| `determined_by` | Hva som binder |
 |---|---|
 | `trinn` | nettleias tak, minus sikkerhetsmargin og reaksjonspåslag |
 | `effektledd` | hvor høyt dagen kan gå før snittet av de tre høyeste passerer trinnet |
@@ -81,7 +81,7 @@ timene: det hopper opp med én gang ved en overraskelse, og faller først når
 den gamle toppen faller ut av vinduet. For mye påslag koster litt komfort. For
 lite koster et helt effekttrinn i tretti dager.
 
-De målte overskytelsene ligger i attributtet `målte_overskytelser`.
+De målte overskytelsene ligger i attributtet `measured_overshoots`.
 
 ### Effektleddet
 
@@ -163,7 +163,7 @@ actions:
 
 Mister HA en avlesning, blir den timen null og den neste dobbelt så stor. To
 timer slås sammen, og resultatet ser ut som en topp det aldri var. Slike døgn
-merkes `mistenkelig`, og listes under `mistenkelige_dogn` på effektledd-sensoren.
+merkes `suspect`, og listes under `suspect_days` på effektledd-sensoren.
 
 HAs egen statistikk kan ikke skrives om. Men grunnlaget kan rettes med
 nettselskapets tall, som er fasit:
@@ -194,7 +194,7 @@ To slags ønsker:
   ikke om «to grader ned», den krever «ikke over base minus to». To tak gir
   det laveste, ikke summen, og et lag som vil ha varmere kan ikke oppheve det.
 
-Hvert rom kan gjøre rede for tallet sitt. Det ligger i attributtet `settpunkt`
+Hvert rom kan gjøre rede for tallet sitt. Det ligger i attributtet `setpoint`
 på `sensor.effektvakt_status`:
 
 ```
