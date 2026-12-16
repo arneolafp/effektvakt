@@ -210,14 +210,3 @@ scene-snapshotet i `norgespris.yaml` gjorde.
 overstyrer den mens et lag holder rommet, og gir det tilbake etterpå. Skal
 blueprinten en gang bli et lag i stedet for en skriver, er det her det kobles
 inn.
-
-### Migrering fra YAML-versjonen
-
-`packages/solutions/effektvakt.yaml` finnes fortsatt og har sin egen bryter
-(`input_boolean.effektvakt_aktiv`) og sitt eget nødkutt. **Ikke ha begge på
-samtidig** — de vil kjempe om de samme lastene.
-
-Integrasjonens entiteter melder inn sin faktiske entitets-ID, så de to
-oppsettene kan ligge side om side uten navnekollisjon mens du bytter over.
-Når integrasjonen er verifisert, kan YAML-pakka slettes.
-
