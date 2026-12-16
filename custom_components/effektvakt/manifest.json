@@ -1,7 +1,7 @@
 {
   "domain": "effektvakt",
   "name": "Effektvakt",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "documentation": "https://github.com/arneolafp/effektvakt/blob/main/README.md",
   "codeowners": [
     "@arneolafp"
