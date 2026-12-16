@@ -1,0 +1,121 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Effektvakt",
+        "description": "Sets up the shedding ladder. Add one load per consumer afterwards.",
+        "data": {
+          "power_source": "Power sensor from the meter (W)",
+          "interval": "How often the guard recalculates (seconds)",
+          "smoothing": "Power smoothing window (seconds)",
+          "restore_margin": "Hysteresis before restoring (kWh)",
+          "min_shed": "Minimum time a load stays shed (seconds)",
+          "settle": "Pause after each action (seconds)"
+        },
+        "data_description": {
+          "power_source": "Instantaneous power in watts from the meter. Search for e.g. 'active power'. Should update often — every 10 seconds is good.",
+          "smoothing": "Stops a brief spike reading as a trend. 0 disables smoothing."
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Effektvakt is already set up."
+    }
+  },
+  "config_subentries": {
+    "load": {
+      "title": "Load",
+      "initiate_flow": {
+        "user": "Add load"
+      },
+      "entry_type": "Load",
+      "step": {
+        "user": {
+          "title": "Add load",
+          "description": "Lowest priority is shed first. Loads sharing a priority are shed together.",
+          "data": {
+            "entity": "Consumer",
+            "priority": "Priority (1 = shed first)",
+            "enabled": "Included in ladder",
+            "power_kw": "Estimated power (kW)",
+            "power_entity": "Power sensor (optional)"
+          },
+          "data_description": {
+            "entity": "A switch or a heater. Heaters get one more step.",
+            "power_kw": "Used only when no power sensor is available.",
+            "power_entity": "When power is measured, the measurement is used instead of the estimate."
+          },
+          "submit": "Next"
+        },
+        "reconfigure": {
+          "title": "Edit load",
+          "description": "Lowest priority is shed first. Loads sharing a priority are shed together.",
+          "data": {
+            "entity": "Consumer",
+            "priority": "Priority (1 = shed first)",
+            "enabled": "Included in ladder",
+            "power_kw": "Estimated power (kW)",
+            "power_entity": "Power sensor (optional)"
+          },
+          "data_description": {
+            "entity": "A switch or a heater. Heaters get one more step.",
+            "power_kw": "Used only when no power sensor is available.",
+            "power_entity": "When power is measured, the measurement is used instead of the estimate."
+          },
+          "submit": "Next"
+        },
+        "climate": {
+          "title": "Heating settings",
+          "data": {
+            "setpoint_entity": "Setpoint helper (optional)",
+            "reduce_degrees": "Reduction when shed (°C)",
+            "min_temp": "Lowest allowed temperature (°C)",
+            "temp_entity": "Temperature source (optional)",
+            "external_setpoint": "Setpoint is controlled elsewhere"
+          },
+          "data_description": {
+            "setpoint_entity": "Lets the guard restore whatever the heating control decided, instead of a stale value.",
+            "min_temp": "The climate entity's own lower bound. The heat pump refuses below 16.",
+            "temp_entity": "Use when the thermostat's own reading is not the room it heats.",
+            "external_setpoint": "Turn on when another automation writes the setpoint. The load is then cut by switching it off, because a nudge would be overwritten."
+          }
+        },
+        "reconfigure_climate": {
+          "title": "Edit heating settings",
+          "data": {
+            "setpoint_entity": "Setpoint helper (optional)",
+            "reduce_degrees": "Reduction when shed (°C)",
+            "min_temp": "Lowest allowed temperature (°C)",
+            "temp_entity": "Temperature source (optional)",
+            "external_setpoint": "Setpoint is controlled elsewhere"
+          },
+          "data_description": {
+            "setpoint_entity": "Lets the guard restore whatever the heating control decided, instead of a stale value.",
+            "min_temp": "The climate entity's own lower bound. The heat pump refuses below 16.",
+            "temp_entity": "Use when the thermostat's own reading is not the room it heats.",
+            "external_setpoint": "Turn on when another automation writes the setpoint. The load is then cut by switching it off, because a nudge would be overwritten."
+          }
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Settings",
+        "data": {
+          "power_source": "Power sensor from the meter (W)",
+          "interval": "How often the guard recalculates (seconds)",
+          "smoothing": "Power smoothing window (seconds)",
+          "restore_margin": "Hysteresis before restoring (kWh)",
+          "min_shed": "Minimum time a load stays shed (seconds)",
+          "settle": "Pause after each action (seconds)"
+        },
+        "data_description": {
+          "power_source": "Instantaneous power in watts from the meter. Search for e.g. 'active power'. Should update often — every 10 seconds is good.",
+          "smoothing": "Stops a brief spike reading as a trend. 0 disables smoothing."
+        }
+      }
+    }
+  }
+}

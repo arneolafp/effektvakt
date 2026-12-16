@@ -1,0 +1,121 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Effektvakt",
+        "description": "Setter opp kutt-trappa. Legg til én last per forbruker etterpå.",
+        "data": {
+          "power_source": "Effektsensor fra måleren (W)",
+          "interval": "Hvor ofte vakten regner (sekunder)",
+          "smoothing": "Glatting av effekt (sekunder)",
+          "restore_margin": "Hysterese før gjenoppretting (kWh)",
+          "min_shed": "Minste tid en last holdes kuttet (sekunder)",
+          "settle": "Pause etter hvert inngrep (sekunder)"
+        },
+        "data_description": {
+          "power_source": "Øyeblikkseffekt i watt fra måleren. Søk f.eks. «active power». Bør oppdateres ofte — hvert 10. sekund er bra.",
+          "smoothing": "Hindrer at et kort strømrykk leses som en trend. 0 slår av glatting."
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Effektvakt er allerede satt opp."
+    }
+  },
+  "config_subentries": {
+    "load": {
+      "title": "Last",
+      "initiate_flow": {
+        "user": "Legg til last"
+      },
+      "entry_type": "Last",
+      "step": {
+        "user": {
+          "title": "Legg til last",
+          "description": "Laveste prioritet kuttes først. Laster med samme prioritet kuttes sammen.",
+          "data": {
+            "entity": "Forbruker",
+            "priority": "Prioritet (1 = kuttes først)",
+            "enabled": "Med i trappa",
+            "power_kw": "Antatt effekt (kW)",
+            "power_entity": "Effektsensor (valgfri)"
+          },
+          "data_description": {
+            "entity": "Bryter eller varme. Er det varme, kommer et steg til.",
+            "power_kw": "Brukes bare når det ikke finnes effektsensor.",
+            "power_entity": "Måles effekten, brukes den i stedet for anslaget."
+          },
+          "submit": "Videre"
+        },
+        "reconfigure": {
+          "title": "Endre last",
+          "description": "Laveste prioritet kuttes først. Laster med samme prioritet kuttes sammen.",
+          "data": {
+            "entity": "Forbruker",
+            "priority": "Prioritet (1 = kuttes først)",
+            "enabled": "Med i trappa",
+            "power_kw": "Antatt effekt (kW)",
+            "power_entity": "Effektsensor (valgfri)"
+          },
+          "data_description": {
+            "entity": "Bryter eller varme. Er det varme, kommer et steg til.",
+            "power_kw": "Brukes bare når det ikke finnes effektsensor.",
+            "power_entity": "Måles effekten, brukes den i stedet for anslaget."
+          },
+          "submit": "Videre"
+        },
+        "climate": {
+          "title": "Varmeinnstillinger",
+          "data": {
+            "setpoint_entity": "Settpunkt-hjelper (valgfri)",
+            "reduce_degrees": "Senking ved kutt (°C)",
+            "min_temp": "Laveste tillatte temperatur (°C)",
+            "temp_entity": "Temperaturkilde (valgfri)",
+            "external_setpoint": "Settpunktet styres av noe annet"
+          },
+          "data_description": {
+            "setpoint_entity": "Lar vakten gjenopprette det varmestyringen har bestemt, i stedet for en utdatert verdi.",
+            "min_temp": "Klimaentitetens egen nedre grense. Varmepumpa nekter under 16.",
+            "temp_entity": "Brukes naar termostatens egen maaling ikke er rommet. Badets termostat staar i gangen; uten dette vernet vakten gangen og trodde den vernet badet.",
+            "external_setpoint": "Slaa paa naar en annen automasjon skriver settpunktet, som hysteresen paa badet. Da kuttes lasten med av i stedet for en senking — en senking ville blitt overskrevet innen minuttet."
+          }
+        },
+        "reconfigure_climate": {
+          "title": "Endre varmeinnstillinger",
+          "data": {
+            "setpoint_entity": "Settpunkt-hjelper (valgfri)",
+            "reduce_degrees": "Senking ved kutt (°C)",
+            "min_temp": "Laveste tillatte temperatur (°C)",
+            "temp_entity": "Temperaturkilde (valgfri)",
+            "external_setpoint": "Settpunktet styres av noe annet"
+          },
+          "data_description": {
+            "setpoint_entity": "Lar vakten gjenopprette det varmestyringen har bestemt, i stedet for en utdatert verdi.",
+            "min_temp": "Klimaentitetens egen nedre grense. Varmepumpa nekter under 16.",
+            "temp_entity": "Brukes naar termostatens egen maaling ikke er rommet. Badets termostat staar i gangen; uten dette vernet vakten gangen og trodde den vernet badet.",
+            "external_setpoint": "Slaa paa naar en annen automasjon skriver settpunktet, som hysteresen paa badet. Da kuttes lasten med av i stedet for en senking — en senking ville blitt overskrevet innen minuttet."
+          }
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Innstillinger",
+        "data": {
+          "power_source": "Effektsensor fra måleren (W)",
+          "interval": "Hvor ofte vakten regner (sekunder)",
+          "smoothing": "Glatting av effekt (sekunder)",
+          "restore_margin": "Hysterese før gjenoppretting (kWh)",
+          "min_shed": "Minste tid en last holdes kuttet (sekunder)",
+          "settle": "Pause etter hvert inngrep (sekunder)"
+        },
+        "data_description": {
+          "power_source": "Øyeblikkseffekt i watt fra måleren. Søk f.eks. «active power». Bør oppdateres ofte — hvert 10. sekund er bra.",
+          "smoothing": "Hindrer at et kort strømrykk leses som en trend. 0 slår av glatting."
+        }
+      }
+    }
+  }
+}

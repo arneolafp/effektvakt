@@ -1,0 +1,18 @@
+{
+  "domain": "effektvakt",
+  "name": "Effektvakt",
+  "version": "1.0.0",
+  "documentation": "https://github.com/arneolafp/ha-effektvakt/blob/main/README.md",
+  "codeowners": [
+    "@arneolafp"
+  ],
+  "config_flow": true,
+  "dependencies": [],
+  "integration_type": "service",
+  "iot_class": "local_polling",
+  "requirements": [],
+  "after_dependencies": [
+    "recorder"
+  ],
+  "issue_tracker": "https://github.com/arneolafp/ha-effektvakt/issues"
+}

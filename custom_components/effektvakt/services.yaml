@@ -1,0 +1,83 @@
+import_history:
+  name: Fyll effektledd med historikk
+  description: >
+    Regner ut effektleddet for inneværende måned ut fra forbruket Home
+    Assistant allerede har lagret, og skriver resultatet til sensoren
+    «Effektvakt effektledd». Uten dette starter sensoren tom og bruker en
+    måned på å fylle seg opp. Kan kjøres flere ganger — den senker aldri et
+    tall som allerede er målt.
+  fields:
+    energy_entity:
+      name: Måler for samlet forbruk
+      description: >
+        Sensoren som teller husets totale strømforbruk i kWh — altså måleren
+        din, ikke en undermåler for ett enkelt apparat. Heter typisk
+        «Cumulative hourly active import energy».
+      required: true
+      example: sensor.cumulative_hourly_active_import_energy_q1_q4
+      selector:
+        entity:
+          domain: sensor
+          device_class: energy
+    hour_offset:
+      name: Timeforskyvning
+      description: >
+        La stå på −1 for en HAN-port-måler. Den publiserer telleren like etter
+        hvert timeskille, så forbruket for 03–04 dukker opp i Home Assistant
+        først kl. 04 og blir bokført på feil time. Sett 0 hvis sensoren i
+        stedet måler løpende gjennom timen.
+      required: false
+      default: -1
+      selector:
+        number:
+          min: -2
+          max: 2
+          step: 1
+          mode: box
+    replace:
+      name: Overskriv eksisterende
+      description: >
+        La stå av til vanlig. Slå på når du bytter til nettselskapets egne
+        timesverdier — de er fasit, også når de er lavere enn det vi selv har
+        målt. En tapt avlesning gjør vårt tall for høyt, ikke for lavt.
+      required: false
+      default: false
+      selector:
+        boolean:
+
+set_day_peak:
+  name: Rett en døgntopp
+  description: >
+    Overstyrer ett døgn i grunnlaget med en verifisert verdi. Er et døgn merket
+    mistenkelig, har Home Assistant mistet en avlesning og slått to timer
+    sammen — da er nettselskapets tall (Elhub) fasit. Denne kan også senke en
+    verdi, i motsetning til historikkimporten.
+  fields:
+    date:
+      name: Dato
+      description: Døgnet som skal rettes. Må være i inneværende måned.
+      required: true
+      example: "2026-09-11"
+      selector:
+        date:
+    kwh:
+      name: Riktig forbruk i døgnets høyeste time
+      description: Hentes fra Elhub eller nettselskapets side.
+      required: true
+      example: 3.588
+      selector:
+        number:
+          min: 0
+          max: 50
+          step: 0.001
+          mode: box
+    hour:
+      name: Timen det gjaldt
+      description: Klokketimen toppen lå i. 3 betyr 03–04. La stå tom hvis ukjent.
+      required: false
+      selector:
+        number:
+          min: 0
+          max: 23
+          step: 1
+          mode: box
