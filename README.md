@@ -205,3 +205,9 @@ på `sensor.effektvakt_status`:
 krever en skriving: når siste lag slipper et rom, må grunnlinja settes én
 gang. Uten det ville rommet blitt stående nedkjølt — nøyaktig
 feilen en tidligere løsning med scene-snapshot gjorde.
+
+## Om
+
+Utviklet av Arne-Olaf Posaasen. Bygget i tilknytning til Airlab AS.
+
+Lisensiert under [MIT](LICENSE).
