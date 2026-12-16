@@ -203,10 +203,5 @@ på `sensor.effektvakt_status`:
 
 `writer.py` holder rede på hvilke rom den har rørt, fordi overgangen tilbake
 krever en skriving: når siste lag slipper et rom, må grunnlinja settes én
-gang. Uten det ville rommet blitt stående nedkjølt — nøyaktig feilen
-scene-snapshotet i `norgespris.yaml` gjorde.
-
-**Varmestyrings-blueprinten er urørt** og skriver fortsatt selv. Resolveren
-overstyrer den mens et lag holder rommet, og gir det tilbake etterpå. Skal
-blueprinten en gang bli et lag i stedet for en skriver, er det her det kobles
-inn.
+gang. Uten det ville rommet blitt stående nedkjølt — nøyaktig
+feilen en tidligere løsning med scene-snapshot gjorde.
